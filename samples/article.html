@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A Short History of the EPUB Format</title>
+  <meta name="author" content="Demo Author">
+</head>
+<body>
+  <header>
+    <p>This header should be dropped when readable extraction is on.</p>
+  </header>
+  <article>
+    <h1>A Short History of the EPUB Format</h1>
+    <p>EPUB — short for “electronic publication” — is an open ebook standard. It packages XHTML, CSS, images, and metadata into a zip file with a few strict rules, including that the <code>mimetype</code> entry must come first and stay uncompressed.</p>
+    <figure>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAABQCAIAAACoK28rAAAA10lEQVR42u3ZMREAIQxFQazghYoegScHJ7Q01Fi4MsDOrILMq37SmgOukZwAQYOgQdAgaAQNgoZjgs6tQFiCRtAgaBA0CBpB/w+6fxXCEjSCBkGDoEHQCFrQPBq0pROPFRA0CBpBCxpBg6BB0CBoBC1oBA2CBkGDoBG0oBE0CBoEDYJG0IJG0CBoEDQIGkELGkGDoEHQIGgELWgEDYIGQYOgEbSgETQIGgQNgkbQIGgQNAgaQQsaQYOgQdAgaAQtaAQNgoYgQcOJBI2gQdAgaBA0ggZBQzgbOPwOHfKKeE0AAAAASUVORK5CYII=" alt="Decorative green banner">
+      <figcaption>A simple banner embedded as a PNG data URL.</figcaption>
+    </figure>
+    <h2>From OEB to EPUB 3</h2>
+    <p>The lineage runs through the Open eBook (OEB) specification of the late 1990s, then EPUB 2 in 2007, and EPUB 3 in 2011. EPUB 3 uses HTML5-derived XHTML, a built-in navigation document, and richer metadata. Named entities such as &amp;nbsp; or &amp;mdash; should be written as Unicode characters or numeric references so the XML stays well-formed: this sentence has an em dash — and a non-breaking pair like 10&nbsp;MB after serialization should become a real character.</p>
+    <p>Special characters worth preserving include quotes (“like these”), an ampersand (&amp;), accents (café, naïve), and CJK: 电子书.</p>
+    <h2>Why people convert HTML to EPUB</h2>
+    <p>Long articles, documentation, and blog series are easier to read offline in a dedicated reader. A typical conversion:</p>
+    <ol>
+      <li>Extract the readable article, not the site chrome.</li>
+      <li>Rewrite images so they live inside the book.</li>
+      <li>Build a table of contents from headings.</li>
+    </ol>
+    <h3>A note on tables</h3>
+    <table>
+      <thead>
+        <tr><th>Version</th><th>Year</th><th>Body format</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>EPUB 2</td><td>2007</td><td>XHTML 1.1</td></tr>
+        <tr><td>EPUB 3</td><td>2011</td><td>XHTML (HTML5-derived)</td></tr>
+      </tbody>
+    </table>
+    <blockquote>
+      <p>The EPUB file itself is a zip archive. Validators such as EPUBCheck confirm the container, package document, and navigation file.</p>
+    </blockquote>
+    <h2>See also</h2>
+    <ul>
+      <li><a href="https://www.w3.org/publishing/epub3/">W3C EPUB 3 overview</a></li>
+      <li>A local heading jump is not needed here.</li>
+    </ul>
+  </article>
+  <footer><p>Site footer should also be dropped by Readability.</p></footer>
+</body>
+</html>

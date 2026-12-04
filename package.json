@@ -1,0 +1,31 @@
+{
+  "name": "htmltoepub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "node tests/generate-test.mjs && node tests/fixes-test.mjs && node tests/txt-test.mjs && node tests/seo-check.mjs",
+    "test:fixes": "node tests/fixes-test.mjs",
+    "test:large": "node tests/large-file-test.mjs",
+    "test:seo": "node tests/seo-check.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "deploy": "scripts/deploy.sh",
+    "deploy:preview": "scripts/deploy.sh preview",
+    "test:txt": "node tests/txt-test.mjs"
+  },
+  "dependencies": {
+    "jsdom": "^25.0.1",
+    "jszip": "3.10.1",
+    "mammoth": "^1.13.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.10.0"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inferloom/htmltoepub.git"
+  },
+  "homepage": "https://htmltoepubconverter.com/"
+}

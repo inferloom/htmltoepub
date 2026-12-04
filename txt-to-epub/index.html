@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TXT to EPUB Converter — Free, Detects Chapters and Encoding</title>
+  <meta name="description" content="Convert .txt files to EPUB 3 in your browser. Headings like Chapter 1 or 第一章 become the table of contents; GBK and Big5 are detected. Free, no upload.">
+  <link rel="canonical" href="https://htmltoepubconverter.com/txt-to-epub/">
+  <link rel="alternate" hreflang="en" href="https://htmltoepubconverter.com/txt-to-epub/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://htmltoepubconverter.com/zh/txt-to-epub/">
+  <link rel="alternate" hreflang="x-default" href="https://htmltoepubconverter.com/txt-to-epub/">
+  <meta name="theme-color" content="#215544">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="alternate" type="text/markdown" href="https://htmltoepubconverter.com/llms.txt" title="LLM summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HTML to EPUB Converter">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:url" content="https://htmltoepubconverter.com/txt-to-epub/">
+  <meta property="og:title" content="TXT to EPUB Converter — Free, Detects Chapters and Encoding">
+  <meta property="og:description" content="Convert plain text .txt files to EPUB ebooks in your browser. Chapter headings become a table of contents, and UTF-8, GBK, Big5, and Shift_JIS text is detected automatically.">
+  <meta property="og:image" content="https://htmltoepubconverter.com/txt-to-epub/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TXT to EPUB Converter — convert a plain text file to an EPUB 3 ebook in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TXT to EPUB Converter — Free, Detects Chapters and Encoding">
+  <meta name="twitter:description" content="Convert plain text .txt files to EPUB ebooks in your browser. Chapter headings become a table of contents, and UTF-8, GBK, Big5, and Shift_JIS text is detected automatically.">
+  <meta name="twitter:image" content="https://htmltoepubconverter.com/txt-to-epub/og-image.png">
+  <meta name="twitter:image:alt" content="TXT to EPUB Converter — convert a plain text file to an EPUB 3 ebook in your browser">
+  <link rel="preload" href="/fonts/source-sans-3-normal-latin.587435ca.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-normal-latin.48282a41.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TXT to EPUB Converter",
+      "url": "https://htmltoepubconverter.com/txt-to-epub/",
+      "description": "Convert plain text .txt files to EPUB ebooks in your browser. Chapter headings become a table of contents, and UTF-8, GBK, Big5, and Shift_JIS text is detected automatically.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a JavaScript-enabled web browser",
+      "dateModified": "2026-12-04",
+      "inLanguage": "en",
+      "image": "https://htmltoepubconverter.com/txt-to-epub/og-image.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "HTML to EPUB Converter",
+        "url": "https://htmltoepubconverter.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://htmltoepubconverter.com/txt-to-epub/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which text encodings are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UTF-8 (with or without a byte order mark), UTF-16, and older encodings: GBK and GB18030 for Simplified Chinese, Big5 for Traditional Chinese, Shift_JIS and EUC-JP for Japanese, EUC-KR for Korean, and Windows-1252 and Windows-1251. The encoding is detected automatically and shown in the preview. If the preview looks garbled, choose the encoding yourself under Text encoding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are chapters found?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A line such as “Chapter 1”, “CHAPTER IV.”, “Part One”, or “Prologue”, or a Chinese heading such as 第一章, 第十二回, 第一卷, 序章, or 番外, starts a new chapter and becomes an entry in the table of contents. Chapters that follow a part or volume heading are nested under it. A contents list at the top of the file stays as ordinary text. To keep the whole text as one chapter, untick “Split into chapters”."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my text file has no chapter headings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The whole text becomes one chapter named after the book. Very long text is stored as several files inside the EPUB, about 100,000 characters each, so ebook readers stay responsive; the table of contents still has a single entry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are paragraphs and line breaks handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two layouts are detected. In the first, each line is a paragraph, which is common for web novels. In the second, lines are broken at a fixed width and blank lines separate paragraphs, as in Project Gutenberg files; those wrapped lines are joined back into paragraphs. If the result looks wrong, choose the layout yourself under Paragraphs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I combine several TXT files into one ebook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add more than one .txt file and their chapters follow one another in the order shown in the file list. Files added together are sorted by name, with numbers in natural order (2.txt before 10.txt), and you can move a file up or down. A file with no chapter headings becomes one chapter named after the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I read the EPUB on a Kindle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Chinese, Japanese, or Korean text formatted for reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When the book language is Chinese, Japanese, or Korean, paragraphs get a two-character first-line indent and the table of contents is titled in that language (目录, 目次, or 목차). Full-width spaces at the start of lines are removed so indents are not doubled. The language is detected from the text, and you can change it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this TXT to EPUB converter free, and is there a size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is free to use and does not require an account. The total size of the text files you add is capped at 50 MB, which is enough for long novels with thousands of chapters. A progress bar shows how far the conversion has got. Everything happens in your browser — your files are never uploaded to a server."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert a TXT file to EPUB",
+      "url": "https://htmltoepubconverter.com/txt-to-epub/#how",
+      "description": "To convert a TXT file to EPUB, upload one or more .txt files, check the preview, and download an EPUB 3 ebook with a table of contents built from chapter headings. Conversion runs in your browser — your files are never uploaded to a server.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Add your text files",
+          "text": "Upload one or more .txt files. The encoding is detected automatically, and a preview shows the first lines and the chapters that were found."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check the preview and book details",
+          "text": "Make sure the preview reads correctly; if it is garbled, choose the encoding. Optionally edit the title, author, language, and a cover image."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Download the ebook",
+          "text": "Chapter headings become the table of contents, and the book is packed as an EPUB 3 file in your browser and downloaded."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="/">HTML to <span>EPUB</span></a>
+      <nav aria-label="Site">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/" aria-current="page">TXT to EPUB</a>
+        <a href="/merge-html-files-into-one-epub/">Sample ebook</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy &amp; limits</a>
+        <a href="#faq">FAQ</a>
+        <a class="lang-switch" href="/zh/txt-to-epub/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="hero-kicker">Free · In your browser · EPUB 3</p>
+        <h1 id="page-title">TXT to EPUB Converter</h1>
+        <p class="direct-answer">To convert a TXT file to EPUB, upload one or more .txt files, check the preview, and download an EPUB 3 ebook with a table of contents built from chapter headings. Conversion runs in your browser — your files are never uploaded to a server.</p>
+
+        <div class="converter" id="converter">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-controls="files">
+            <div>
+              <strong>Drop .txt files here, or click to choose</strong>
+              Upload one or more plain text files. Chapters such as “Chapter 1” or 第一章 and encodings such as GBK or Big5 are detected automatically.
+              Total input is capped at 50 MB.
+            </div>
+          </div>
+          <input id="files" type="file" accept=".txt,.text,text/plain" multiple hidden>
+          <ul class="file-list" id="file-list" hidden></ul>
+
+          <div class="txt-preview" id="preview" hidden>
+            <h2 id="preview-title">Preview</h2>
+            <p class="preview-meta" id="preview-meta"></p>
+            <pre id="preview-text"></pre>
+            <p class="preview-chapters-label" id="preview-chapters-label"></p>
+            <ol id="preview-chapters"></ol>
+            <p class="preview-hint" id="preview-hint"></p>
+          </div>
+
+          <div class="meta-grid option-grid">
+            <label>
+              Text encoding
+              <select id="encoding">
+                <option value="auto" selected>Detect automatically</option>
+                <option value="utf-8">UTF-8</option>
+                <option value="gb18030">GBK / GB18030 (Simplified Chinese)</option>
+                <option value="big5">Big5 (Traditional Chinese)</option>
+                <option value="shift_jis">Shift_JIS (Japanese)</option>
+                <option value="euc-jp">EUC-JP (Japanese)</option>
+                <option value="euc-kr">EUC-KR (Korean)</option>
+                <option value="utf-16le">UTF-16 LE</option>
+                <option value="utf-16be">UTF-16 BE</option>
+                <option value="windows-1252">Windows-1252 (Western European)</option>
+                <option value="windows-1251">Windows-1251 (Cyrillic)</option>
+              </select>
+            </label>
+            <label>
+              Paragraphs
+              <select id="layout">
+                <option value="auto" selected>Detect automatically</option>
+                <option value="line">Each line is a paragraph</option>
+                <option value="wrapped">Blank lines separate paragraphs (join wrapped lines)</option>
+              </select>
+            </label>
+          </div>
+          <label class="check">
+            <input id="split" type="checkbox" checked>
+            Split into chapters at headings such as “Chapter 1” or 第一章
+          </label>
+
+          <div class="meta-grid">
+            <label>
+              Title
+              <input id="title" type="text" autocomplete="off" placeholder="Taken from the file name if you leave this blank" maxlength="200">
+            </label>
+            <label>
+              Author
+              <input id="author" type="text" autocomplete="off" placeholder="Taken from an “Author:” line if present" maxlength="200">
+            </label>
+            <label>
+              Language
+              <input id="language" type="text" autocomplete="off" value="en" list="lang-list" maxlength="16">
+              <datalist id="lang-list">
+                <option value="en">English</option>
+                <option value="zh-Hans">Chinese (Simplified)</option>
+                <option value="zh-Hant">Chinese (Traditional)</option>
+                <option value="ja">Japanese</option>
+                <option value="ko">Korean</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </datalist>
+            </label>
+            <label class="cover-field" style="margin-top:0">
+              Cover image (optional)
+              <input id="cover" type="file" accept="image/jpeg,image/png,image/gif,image/svg+xml,image/webp">
+            </label>
+          </div>
+
+          <p class="local-note">Your files stay on this device. Once the page has loaded, conversion works even without an internet connection.</p>
+          <p class="offline-note" id="offline-note" role="status" hidden>You are offline. Your files still convert on this device; only “Load a sample” needs a connection.</p>
+          <div class="actions">
+            <button type="button" class="btn" id="convert-btn">Convert &amp; download EPUB</button>
+            <button type="button" class="btn-secondary" id="sample-btn">Load a sample</button>
+          </div>
+          <div class="progress" id="progress" hidden aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label">
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-label" id="progress-label">Working…</p>
+          </div>
+          <p class="status" id="status" hidden></p>
+        </div>
+        <p class="cross-tool">Converting a Word document or HTML instead? Use the <a href="/docx-to-epub/">Word to EPUB converter</a> or the <a href="/">HTML to EPUB converter</a>. 中文用户请看<a href="/zh/txt-to-epub/" hreflang="zh-Hans" lang="zh-Hans">中文版 TXT 转 EPUB</a>。</p>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How to convert a TXT file to EPUB</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Add your text files</h3>
+            <p>Upload one or more .txt files. The encoding is detected automatically, and a preview shows the first lines and the chapters that were found.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Check the preview and book details</h3>
+            <p>Make sure the preview reads correctly; if it is garbled, choose the encoding. Optionally edit the title, author, language, and a cover image.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Download the ebook</h3>
+            <p>Chapter headings become the table of contents, and the book is packed as an EPUB 3 file in your browser and downloaded.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>Privacy &amp; limits</h2>
+        <ul class="limits">
+          <li>
+            <strong>Runs in your browser</strong>
+            Text files you add are turned into an ebook on your device with JSZip and are never uploaded to a server. Nothing is sent to an external conversion API.
+          </li>
+          <li data-claim="offline">
+            <strong>Works without a connection</strong>
+            Once this page has loaded, you can turn off Wi-Fi or mobile data and still convert your files: conversion needs no network at all. Only “Load a sample” needs a connection, to download the sample file.
+          </li>
+          <li data-claim="stores-nothing">
+            <strong>Nothing is stored</strong>
+            The converter sets no cookies and saves nothing in your browser’s storage. Your files are kept only in this tab’s memory; closing the tab clears them.
+          </li>
+          <li>
+            <strong>Visit counts only</strong>
+            Page visits are counted with Cloudflare Web Analytics, which sets no cookies. It never sees your files or their contents.
+          </li>
+          <li>
+            <strong>50 MB total input</strong>
+            The text files you add together cannot exceed 50 MB. You will see a clear error if you go over it.
+          </li>
+          <li>
+            <strong>Encodings</strong>
+            UTF-8, UTF-16, GBK/GB18030, Big5, Shift_JIS, EUC-JP, EUC-KR, Windows-1252, and Windows-1251. Detection is automatic; you can override it.
+          </li>
+          <li>
+            <strong>Headings on their own line</strong>
+            A chapter heading must sit on a line by itself: up to 40 characters for Chinese, Japanese, or Korean headings and 80 for others. Hard-wrapped text may also put a short title on the next line.
+          </li>
+          <li>
+            <strong>Plain text has no formatting</strong>
+            A .txt file has no images, bold text, or links, so the ebook has none either. You can still add a cover image.
+          </li>
+          <li>
+            <strong>Free EPUB 3, no account</strong>
+            The download is an EPUB 3 ebook. The converter is free to use and does not require an account.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>Which text encodings are supported?</summary>
+            <p>UTF-8 (with or without a byte order mark), UTF-16, and older encodings: GBK and GB18030 for Simplified Chinese, Big5 for Traditional Chinese, Shift_JIS and EUC-JP for Japanese, EUC-KR for Korean, and Windows-1252 and Windows-1251. The encoding is detected automatically and shown in the preview. If the preview looks garbled, choose the encoding yourself under Text encoding.</p>
+          </details>
+          <details>
+            <summary>How are chapters found?</summary>
+            <p>A line such as “Chapter 1”, “CHAPTER IV.”, “Part One”, or “Prologue”, or a Chinese heading such as 第一章, 第十二回, 第一卷, 序章, or 番外, starts a new chapter and becomes an entry in the table of contents. Chapters that follow a part or volume heading are nested under it. A contents list at the top of the file stays as ordinary text. To keep the whole text as one chapter, untick “Split into chapters”.</p>
+          </details>
+          <details>
+            <summary>What if my text file has no chapter headings?</summary>
+            <p>The whole text becomes one chapter named after the book. Very long text is stored as several files inside the EPUB, about 100,000 characters each, so ebook readers stay responsive; the table of contents still has a single entry.</p>
+          </details>
+          <details>
+            <summary>How are paragraphs and line breaks handled?</summary>
+            <p>Two layouts are detected. In the first, each line is a paragraph, which is common for web novels. In the second, lines are broken at a fixed width and blank lines separate paragraphs, as in Project Gutenberg files; those wrapped lines are joined back into paragraphs. If the result looks wrong, choose the layout yourself under Paragraphs.</p>
+          </details>
+          <details>
+            <summary>Can I combine several TXT files into one ebook?</summary>
+            <p>Yes. Add more than one .txt file and their chapters follow one another in the order shown in the file list. Files added together are sorted by name, with numbers in natural order (2.txt before 10.txt), and you can move a file up or down. A file with no chapter headings becomes one chapter named after the file.</p>
+          </details>
+          <details>
+            <summary>Can I read the EPUB on a Kindle?</summary>
+            <p>The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers.</p>
+          </details>
+          <details>
+            <summary>Is Chinese, Japanese, or Korean text formatted for reading?</summary>
+            <p>Yes. When the book language is Chinese, Japanese, or Korean, paragraphs get a two-character first-line indent and the table of contents is titled in that language (目录, 目次, or 목차). Full-width spaces at the start of lines are removed so indents are not doubled. The language is detected from the text, and you can change it.</p>
+          </details>
+          <details>
+            <summary>Is this TXT to EPUB converter free, and is there a size limit?</summary>
+            <p>Yes, it is free to use and does not require an account. The total size of the text files you add is capped at 50 MB, which is enough for long novels with thousands of chapters. A progress bar shows how far the conversion has got. Everything happens in your browser — your files are never uploaded to a server.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>TXT to EPUB Converter. Everything happens in your browser — your files are never uploaded to a server. Free to use; no account required. Last updated <time datetime="2026-12-04" data-last-updated>4 December 2026</time>.</p>
+      <p class="footer-links">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="/zh/txt-to-epub/" hreflang="zh-Hans" lang="zh-Hans">TXT 转 EPUB（中文）</a>
+        <a href="/merge-html-files-into-one-epub/">Sample ebook</a>
+        <a href="#" data-feedback hidden></a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/vendor/jszip.min.js"></script>
+  <script type="module" src="/js/txt-app.js"></script>
+  <script src="/js/offline-note.js" defer></script>
+  <script src="/js/feedback.js" defer></script>
+</body>
+</html>

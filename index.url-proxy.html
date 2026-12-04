@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML to EPUB Converter — Free In-Browser EPUB3 Ebook Maker</title>
+  <meta name="description" content="Convert HTML files or web pages into EPUB ebooks in your browser. Keep images, auto-generate a table of contents, set title and author, and download a valid EPUB3 file.">
+  <!-- LAUNCH: remove the next line so search engines can index the site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://htmltoepubconverter.com/">
+  <meta name="theme-color" content="#215544">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="alternate" type="text/markdown" href="https://htmltoepubconverter.com/llms.txt" title="LLM summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HTML to EPUB Converter">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://htmltoepubconverter.com/">
+  <meta property="og:title" content="HTML to EPUB Converter — Free In-Browser EPUB3 Ebook Maker">
+  <meta property="og:description" content="Convert HTML files or web pages into EPUB ebooks in your browser. Keep images, auto-generate a table of contents, set title and author, and download a valid EPUB3 file.">
+  <meta property="og:image" content="https://htmltoepubconverter.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HTML to EPUB Converter — convert HTML to an EPUB 3 ebook in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML to EPUB Converter — Free In-Browser EPUB3 Ebook Maker">
+  <meta name="twitter:description" content="Convert HTML files or web pages into EPUB ebooks in your browser. Keep images, auto-generate a table of contents, set title and author, and download a valid EPUB3 file.">
+  <meta name="twitter:image" content="https://htmltoepubconverter.com/og-image.png">
+  <meta name="twitter:image:alt" content="HTML to EPUB Converter — convert HTML to an EPUB 3 ebook in your browser">
+  <link rel="preload" href="/fonts/source-sans-3-normal-latin.587435ca.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-normal-latin.48282a41.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "HTML to EPUB Converter",
+      "url": "https://htmltoepubconverter.com/",
+      "description": "Convert HTML files or web pages into EPUB ebooks in your browser. Keep images, auto-generate a table of contents, set title and author, and download a valid EPUB3 file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a JavaScript-enabled web browser",
+      "inLanguage": "en",
+      "image": "https://htmltoepubconverter.com/og-image.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://htmltoepubconverter.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I convert a website or URL to EPUB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the “From a URL” tab, enter a public page address, and fetch it. A same-origin proxy downloads the page, because browsers otherwise block most sites (CORS). The tool can extract the readable article and drop menus and ads. You can also save the page as HTML and upload that file instead. Some sites block automated requests, require a login, or render their content only with JavaScript; in those cases, saving the page and uploading it is more reliable. The proxy stops at 20 MB per file and gives up after 15 seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will images be kept in the EPUB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When possible, yes. Images embedded as data URLs are packed directly. Images you upload alongside HTML files are matched by filename. For a page fetched from a URL, the proxy also downloads images referenced by the page, up to 40 images. Large images are resized to a 1600-pixel longest edge and recompressed before they go into the book. Tiny images are left as they are. PNGs with transparency stay PNG when that still makes sense. WebP is converted to JPEG or PNG, because WebP is not a core EPUB media type."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the ebook include a table of contents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Headings in the HTML are turned into a table of contents automatically. You can also set the title, author, language, and an optional cover image before you download the book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I read the EPUB on a Kindle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the downloaded ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this HTML to EPUB converter free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The converter is free to use and does not require an account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The total input — uploaded HTML and images, pasted HTML, or a fetched page — is capped at 50 MB, and you will see a clear error if you go over it. Before packing, images wider or taller than 1600 pixels are resized, and most photos are re-encoded as JPEG. Conversion shows a progress bar so the page does not look frozen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe and private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Files you upload and HTML you paste are converted in your browser and are not uploaded to a server. If you fetch a URL, that address is requested through a same-origin proxy so the page and its images can be downloaded; conversion of the result still happens in your browser. Nothing is sent to an external conversion API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between EPUB 2 and EPUB 3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EPUB 3 is the current W3C ebook standard. It uses HTML5-derived XHTML, a navigation document for the table of contents, and UTF-8 text. This converter writes EPUB 3.0 packages, not EPUB 2. Sample files produced by the tool have been checked with EPUBCheck."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert HTML to EPUB",
+      "url": "https://htmltoepubconverter.com/#how",
+      "description": "To convert HTML to EPUB, upload one or more HTML files, paste HTML, or fetch a page URL, optionally set the title, author, and cover, and download an EPUB 3 ebook. Conversion runs in your browser — files you upload or paste are not sent to a server.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Add your HTML",
+          "text": "Upload one or more .html files, paste markup, or fetch a public page URL. Each file becomes a chapter."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set the book details",
+          "text": "Optionally edit the title, author, language, and a cover image. Headings are turned into a table of contents automatically."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Download the ebook",
+          "text": "The EPUB is built in your browser with JSZip and saved as a valid EPUB3 file you can open in most ebook readers."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="/">HTML to <span>EPUB</span></a>
+      <nav aria-label="Site">
+        <a href="/" aria-current="page">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy &amp; limits</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="hero-kicker">Free · In your browser · EPUB 3</p>
+        <h1 id="page-title">HTML to EPUB Converter</h1>
+        <p class="direct-answer">To convert HTML to EPUB, upload one or more HTML files, paste HTML, or fetch a page URL, optionally set the title, author, and cover, and download an EPUB 3 ebook. Conversion runs in your browser — files you upload or paste are not sent to a server.</p>
+
+        <div class="converter" id="converter">
+          <div class="tabs" role="tablist" aria-label="Content source">
+            <button type="button" role="tab" data-mode-tab="upload" class="is-active" aria-selected="true">Upload files</button>
+            <button type="button" role="tab" data-mode-tab="paste" aria-selected="false">Paste HTML</button>
+            <button type="button" role="tab" data-mode-tab="url" aria-selected="false">From a URL</button>
+          </div>
+
+          <div data-mode-panel="upload">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-controls="files">
+              <div>
+                <strong>Drop HTML files here, or click to choose</strong>
+                You can also include image files so relative <code>&lt;img&gt;</code> tags still work.
+                Total input is capped at 50 MB. Large images are resized before packing.
+              </div>
+            </div>
+            <input id="files" type="file" accept=".html,.htm,text/html,image/*" multiple hidden>
+            <ul class="file-list" id="file-list" hidden></ul>
+          </div>
+
+          <div data-mode-panel="paste" hidden>
+            <label for="paste" class="hint" style="display:block;margin-bottom:0.4rem;font-weight:650;">HTML to convert</label>
+            <textarea id="paste" autocomplete="off" spellcheck="false" placeholder="Paste a full HTML document or a fragment…"></textarea>
+          </div>
+
+          <div data-mode-panel="url" hidden>
+            <div class="row-url">
+              <input id="url" type="url" placeholder="https://example.com/article" autocomplete="off">
+              <button type="button" class="btn-secondary" id="fetch-btn">Fetch page</button>
+            </div>
+            <p class="url-note">Most sites block in-browser requests (CORS). URL fetch goes through a same-origin proxy, then conversion still happens in your browser.</p>
+            <p class="url-preview" id="url-preview" hidden></p>
+          </div>
+
+          <div class="meta-grid">
+            <label>
+              Title
+              <input id="title" type="text" autocomplete="off" placeholder="Taken from the page if you leave this blank" maxlength="200">
+            </label>
+            <label>
+              Author
+              <input id="author" type="text" autocomplete="off" placeholder="Optional" maxlength="200">
+            </label>
+            <label>
+              Language
+              <input id="language" type="text" autocomplete="off" value="en" list="lang-list" maxlength="16">
+              <datalist id="lang-list">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="zh">Chinese</option>
+                <option value="ja">Japanese</option>
+              </datalist>
+            </label>
+            <label class="cover-field" style="margin-top:0">
+              Cover image (optional)
+              <input id="cover" type="file" accept="image/jpeg,image/png,image/gif,image/svg+xml,image/webp">
+            </label>
+          </div>
+
+          <label class="check">
+            <input id="readable" type="checkbox" checked>
+            Extract readable article content (strips menus, ads, and sidebars)
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn" id="convert-btn">Convert &amp; download EPUB</button>
+            <button type="button" class="btn-secondary" id="sample-btn">Load a sample</button>
+          </div>
+          <div class="progress" id="progress" hidden aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label">
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-label" id="progress-label">Starting…</p>
+          </div>
+          <p class="status" id="status" hidden></p>
+        </div>
+        <p class="cross-tool">Looking to convert a Word document or a plain text file? Try the <a href="/docx-to-epub/">Word (DOCX) to EPUB converter</a> or the <a href="/txt-to-epub/">TXT to EPUB converter</a>.</p>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How to convert HTML to EPUB</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Add your HTML</h3>
+            <p>Upload one or more .html files, paste markup, or fetch a public page URL. Each file becomes a chapter.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Set the book details</h3>
+            <p>Optionally edit the title, author, language, and a cover image. Headings are turned into a table of contents automatically.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Download the ebook</h3>
+            <p>The EPUB is built in your browser with JSZip and saved as a valid EPUB3 file you can open in most ebook readers.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>Privacy &amp; limits</h2>
+        <ul class="limits">
+          <li>
+            <strong>Your files stay in the browser</strong>
+            Files you upload and HTML you paste are converted on your device and are not uploaded to a server.
+          </li>
+          <li>
+            <strong>URL fetch uses a proxy</strong>
+            Fetching a URL goes through a same-origin proxy, which is required because of browser CORS limits. Conversion of the fetched page still happens in your browser. Nothing is sent to an external conversion API.
+          </li>
+          <li>
+            <strong>50 MB total input</strong>
+            Uploaded HTML and images, pasted HTML, or a fetched page together cannot exceed 50 MB. You will see a clear error if you go over it.
+          </li>
+          <li>
+            <strong>Image and download caps</strong>
+            Images are kept when possible, resized to a 1600-pixel longest edge, and recompressed. Tiny images are left alone. Transparent PNGs stay PNG when that still makes sense. The proxy caps each remote file at 20 MB, times out after 15 seconds, and fetches at most 40 remote images per conversion.
+          </li>
+          <li>
+            <strong>Free EPUB 3, no account</strong>
+            The download is an EPUB 3 ebook. The converter is free to use and does not require an account.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>Can I convert a website or URL to EPUB?</summary>
+            <p>Yes. Use the “From a URL” tab, enter a public page address, and fetch it. A same-origin proxy downloads the page, because browsers otherwise block most sites (CORS). The tool can extract the readable article and drop menus and ads. You can also save the page as HTML and upload that file instead. Some sites block automated requests, require a login, or render their content only with JavaScript; in those cases, saving the page and uploading it is more reliable. The proxy stops at 20 MB per file and gives up after 15 seconds.</p>
+          </details>
+          <details>
+            <summary>Will images be kept in the EPUB?</summary>
+            <p>When possible, yes. Images embedded as data URLs are packed directly. Images you upload alongside HTML files are matched by filename. For a page fetched from a URL, the proxy also downloads images referenced by the page, up to 40 images. Large images are resized to a 1600-pixel longest edge and recompressed before they go into the book. Tiny images are left as they are. PNGs with transparency stay PNG when that still makes sense. WebP is converted to JPEG or PNG, because WebP is not a core EPUB media type.</p>
+          </details>
+          <details>
+            <summary>Does the ebook include a table of contents?</summary>
+            <p>Yes. Headings in the HTML are turned into a table of contents automatically. You can also set the title, author, language, and an optional cover image before you download the book.</p>
+          </details>
+          <details>
+            <summary>Can I read the EPUB on a Kindle?</summary>
+            <p>The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the downloaded ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers.</p>
+          </details>
+          <details>
+            <summary>Is this HTML to EPUB converter free?</summary>
+            <p>Yes. The converter is free to use and does not require an account.</p>
+          </details>
+          <details>
+            <summary>Is there a file size limit?</summary>
+            <p>Yes. The total input — uploaded HTML and images, pasted HTML, or a fetched page — is capped at 50 MB, and you will see a clear error if you go over it. Before packing, images wider or taller than 1600 pixels are resized, and most photos are re-encoded as JPEG. Conversion shows a progress bar so the page does not look frozen.</p>
+          </details>
+          <details>
+            <summary>Is it safe and private?</summary>
+            <p>Files you upload and HTML you paste are converted in your browser and are not uploaded to a server. If you fetch a URL, that address is requested through a same-origin proxy so the page and its images can be downloaded; conversion of the result still happens in your browser. Nothing is sent to an external conversion API.</p>
+          </details>
+          <details>
+            <summary>What is the difference between EPUB 2 and EPUB 3?</summary>
+            <p>EPUB 3 is the current W3C ebook standard. It uses HTML5-derived XHTML, a navigation document for the table of contents, and UTF-8 text. This converter writes EPUB 3.0 packages, not EPUB 2. Sample files produced by the tool have been checked with EPUBCheck.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>HTML to EPUB Converter. Uploaded files and pasted HTML are converted in your browser and are not uploaded to a server. URL fetching uses a same-origin proxy. Free to use; no account required.</p>
+          <p class="footer-links">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="#" data-feedback hidden></a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/Readability.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script src="/js/feedback.js" defer></script>
+</body>
+</html>

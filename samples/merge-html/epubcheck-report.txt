@@ -1,0 +1,11 @@
+EPUBCheck v5.4.0
+File: three-notes-on-making-an-ebook.epub
+SHA-256: af714fa2768c9232e9684d0b02d8da61e8340831bfae4590f5cbc9986a30a9ca
+Size: 13803 bytes
+Run: 3 December 2026, 05:02 UTC
+
+Validating using EPUB version 3.4 rules.
+No errors or warnings detected.
+Messages: 0 fatals / 0 errors / 0 warnings / 0 infos
+
+EPUBCheck completed

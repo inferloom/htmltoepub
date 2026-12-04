@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word (DOCX) to EPUB Converter — Free In-Browser EPUB3 Maker</title>
+  <meta name="description" content="Convert Word .docx files to EPUB 3 in your browser. Images and tables are kept, and headings become the table of contents. Free, no upload, no account.">
+  <link rel="canonical" href="https://htmltoepubconverter.com/docx-to-epub/">
+  <meta name="theme-color" content="#215544">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="alternate" type="text/markdown" href="https://htmltoepubconverter.com/llms.txt" title="LLM summary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HTML to EPUB Converter">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://htmltoepubconverter.com/docx-to-epub/">
+  <meta property="og:title" content="Word (DOCX) to EPUB Converter — Free In-Browser EPUB3 Maker">
+  <meta property="og:description" content="Convert Word .docx files to EPUB ebooks in your browser. Keep images and tables, auto-generate a table of contents from headings, set title and author, and download a valid EPUB 3 file.">
+  <meta property="og:image" content="https://htmltoepubconverter.com/docx-to-epub/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Word (DOCX) to EPUB Converter — convert a Word document to an EPUB 3 ebook in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word (DOCX) to EPUB Converter — Free In-Browser EPUB3 Maker">
+  <meta name="twitter:description" content="Convert Word .docx files to EPUB ebooks in your browser. Keep images and tables, auto-generate a table of contents from headings, set title and author, and download a valid EPUB 3 file.">
+  <meta name="twitter:image" content="https://htmltoepubconverter.com/docx-to-epub/og-image.png">
+  <meta name="twitter:image:alt" content="Word (DOCX) to EPUB Converter — convert a Word document to an EPUB 3 ebook in your browser">
+  <link rel="preload" href="/fonts/source-sans-3-normal-latin.587435ca.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-normal-latin.48282a41.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Word (DOCX) to EPUB Converter",
+      "url": "https://htmltoepubconverter.com/docx-to-epub/",
+      "description": "Convert Word .docx files to EPUB ebooks in your browser. Keep images and tables, auto-generate a table of contents from headings, set title and author, and download a valid EPUB 3 file.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a JavaScript-enabled web browser",
+      "dateModified": "2026-12-04",
+      "inLanguage": "en",
+      "image": "https://htmltoepubconverter.com/docx-to-epub/og-image.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "HTML to EPUB Converter",
+        "url": "https://htmltoepubconverter.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://htmltoepubconverter.com/docx-to-epub/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I convert an old .doc file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly. This converter accepts .docx files (the Word format used since 2007). Old .doc files (Word 97–2003) are not supported. Open the file in Microsoft Word or Google Docs and save or export it as .docx, then upload that file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a Google Doc to EPUB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Google Docs, open the document, choose File → Download → Microsoft Word (.docx), then upload the downloaded file here. The Word document is converted to EPUB in your browser — it is never uploaded to a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Word headings become a table of contents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paragraphs styled as Heading 1, Heading 2, and Heading 3 in Word are turned into headings in the ebook and used to build a table of contents automatically. You can also set the title, author, language, and an optional cover image before you download the book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are images and tables kept?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When possible, yes. Pictures in the document are packed into the EPUB, and Word tables become tables in the ebook. Large images are resized to a 1600-pixel longest edge and recompressed. Tiny images are left as they are. Some Word features — including text boxes, SmartArt, charts, comments, and headers or footers — are often skipped by the in-browser converter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to footnotes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Footnotes and endnotes in a .docx file are usually kept and placed as notes in the HTML that goes into the ebook. If a document uses unusual footnote formatting, a note might be dropped. After you download the EPUB, check the end of the chapter if you rely on notes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I read the EPUB on a Kindle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the downloaded ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert several Word documents into one ebook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Upload more than one .docx file and each file becomes a chapter, in the order shown in the file list (files you add together are sorted by name, and you can move a chapter up or down). The book title you type in the form is used for the ebook as a whole; each chapter keeps its own title from the document."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this Word to EPUB converter free, and is there a size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is free to use and does not require an account. The total size of the Word files you upload is capped at 50 MB, and you will see a clear error if you go over it. Conversion shows a progress bar so the page does not look frozen. Everything happens in your browser — your files are never uploaded to a server."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert a Word document to EPUB",
+      "url": "https://htmltoepubconverter.com/docx-to-epub/#how",
+      "description": "To convert a Word document to EPUB, upload one or more .docx files, optionally set the title, author, and cover, and download an EPUB 3 ebook. Conversion runs in your browser — your files are never uploaded to a server.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Add your Word files",
+          "text": "Upload one or more .docx files. Each file becomes a chapter. Old .doc files are not supported — save them as .docx first."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set the book details",
+          "text": "Optionally edit the title, author, language, and a cover image. Title and author are filled in from the document properties when they are present. Heading styles become a table of contents automatically."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Download the ebook",
+          "text": "The Word document is turned into HTML in your browser, then packed as a valid EPUB 3 file you can open in most ebook readers."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="/">HTML to <span>EPUB</span></a>
+      <nav aria-label="Site">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/" aria-current="page">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="/merge-html-files-into-one-epub/">Sample ebook</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy &amp; limits</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="hero-kicker">Free · In your browser · EPUB 3</p>
+        <h1 id="page-title">Word (DOCX) to EPUB Converter</h1>
+        <p class="direct-answer">To convert a Word document to EPUB, upload one or more .docx files, optionally set the title, author, and cover, and download an EPUB 3 ebook. Conversion runs in your browser — your files are never uploaded to a server.</p>
+
+        <div class="converter" id="converter">
+          <div data-mode-panel="upload">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-controls="files">
+              <div>
+                <strong>Drop Word .docx files here, or click to choose</strong>
+                Upload one or more .docx files; each file becomes a chapter.
+                Old .doc files are not supported — save them as .docx first.
+                Total input is capped at 50 MB. Large images are resized before packing.
+              </div>
+            </div>
+            <input id="files" type="file" accept=".docx,.docm,.dotx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,application/msword" multiple hidden>
+            <ul class="file-list" id="file-list" hidden></ul>
+          </div>
+
+          <div class="meta-grid">
+            <label>
+              Title
+              <input id="title" type="text" autocomplete="off" placeholder="Taken from the document if you leave this blank" maxlength="200">
+            </label>
+            <label>
+              Author
+              <input id="author" type="text" autocomplete="off" placeholder="Taken from the document if present" maxlength="200">
+            </label>
+            <label>
+              Language
+              <input id="language" type="text" autocomplete="off" value="en" list="lang-list" maxlength="16">
+              <datalist id="lang-list">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="zh">Chinese</option>
+                <option value="ja">Japanese</option>
+              </datalist>
+            </label>
+            <label class="cover-field" style="margin-top:0">
+              Cover image (optional)
+              <input id="cover" type="file" accept="image/jpeg,image/png,image/gif,image/svg+xml,image/webp">
+            </label>
+          </div>
+
+          <p class="local-note">Your files stay on this device. Once the page has loaded, conversion works even without an internet connection.</p>
+          <p class="offline-note" id="offline-note" role="status" hidden>You are offline. Your files still convert on this device; only “Load a sample” needs a connection.</p>
+          <div class="actions">
+            <button type="button" class="btn" id="convert-btn">Convert &amp; download EPUB</button>
+            <button type="button" class="btn-secondary" id="sample-btn">Load a sample</button>
+          </div>
+          <div class="progress" id="progress" hidden aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-label">
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-label" id="progress-label">Working…</p>
+          </div>
+          <p class="status" id="status" hidden></p>
+        </div>
+        <p class="cross-tool">Need to convert HTML or a plain text file instead? Use the <a href="/">HTML to EPUB converter</a> or the <a href="/txt-to-epub/">TXT to EPUB converter</a>.</p>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How to convert a Word document to EPUB</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Add your Word files</h3>
+            <p>Upload one or more .docx files. Each file becomes a chapter. Old .doc files are not supported — save them as .docx first.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Set the book details</h3>
+            <p>Optionally edit the title, author, language, and a cover image. Title and author are filled in from the document properties when they are present. Heading styles become a table of contents automatically.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Download the ebook</h3>
+            <p>The Word document is turned into HTML in your browser, then packed as a valid EPUB 3 file you can open in most ebook readers.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="privacy">
+        <h2>Privacy &amp; limits</h2>
+        <ul class="limits">
+          <li>
+            <strong>Everything happens in your browser</strong>
+            Word files you upload are converted on your device with Mammoth and JSZip and are never uploaded to a server. Nothing is sent to an external conversion API.
+          </li>
+          <li data-claim="offline">
+            <strong>Works without a connection</strong>
+            Once this page has loaded, you can turn off Wi-Fi or mobile data and still convert your files: conversion needs no network at all. Only “Load a sample” needs a connection, to download the sample file.
+          </li>
+          <li data-claim="stores-nothing">
+            <strong>Nothing is stored</strong>
+            The converter sets no cookies and saves nothing in your browser’s storage. Your files are kept only in this tab’s memory; closing the tab clears them.
+          </li>
+          <li>
+            <strong>Visit counts only</strong>
+            Page visits are counted with Cloudflare Web Analytics, which sets no cookies. It never sees your files or their contents.
+          </li>
+          <li>
+            <strong>50 MB total input</strong>
+            Uploaded .docx files together cannot exceed 50 MB. You will see a clear error if you go over it.
+          </li>
+          <li>
+            <strong>.doc files are not supported</strong>
+            Save or export old Word 97–2003 .doc files as .docx, then upload the .docx file.
+          </li>
+          <li>
+            <strong>Image limits</strong>
+            Images are kept when possible, resized to a 1600-pixel longest edge, and recompressed. Tiny images are left alone. Transparent PNGs stay PNG when that still makes sense.
+          </li>
+          <li>
+            <strong>Word features that may be skipped</strong>
+            Text boxes, SmartArt, charts, comments, headers, and footers are often omitted. Footnotes are usually kept. Heading 1–3 styles become the table of contents.
+          </li>
+          <li>
+            <strong>Free EPUB 3, no account</strong>
+            The download is an EPUB 3 ebook. The converter is free to use and does not require an account.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>Can I convert an old .doc file?</summary>
+            <p>Not directly. This converter accepts .docx files (the Word format used since 2007). Old .doc files (Word 97–2003) are not supported. Open the file in Microsoft Word or Google Docs and save or export it as .docx, then upload that file.</p>
+          </details>
+          <details>
+            <summary>How do I convert a Google Doc to EPUB?</summary>
+            <p>In Google Docs, open the document, choose File → Download → Microsoft Word (.docx), then upload the downloaded file here. The Word document is converted to EPUB in your browser — it is never uploaded to a server.</p>
+          </details>
+          <details>
+            <summary>Will Word headings become a table of contents?</summary>
+            <p>Yes. Paragraphs styled as Heading 1, Heading 2, and Heading 3 in Word are turned into headings in the ebook and used to build a table of contents automatically. You can also set the title, author, language, and an optional cover image before you download the book.</p>
+          </details>
+          <details>
+            <summary>Are images and tables kept?</summary>
+            <p>When possible, yes. Pictures in the document are packed into the EPUB, and Word tables become tables in the ebook. Large images are resized to a 1600-pixel longest edge and recompressed. Tiny images are left as they are. Some Word features — including text boxes, SmartArt, charts, comments, and headers or footers — are often skipped by the in-browser converter.</p>
+          </details>
+          <details>
+            <summary>What happens to footnotes?</summary>
+            <p>Footnotes and endnotes in a .docx file are usually kept and placed as notes in the HTML that goes into the ebook. If a document uses unusual footnote formatting, a note might be dropped. After you download the EPUB, check the end of the chapter if you rely on notes.</p>
+          </details>
+          <details>
+            <summary>Can I read the EPUB on a Kindle?</summary>
+            <p>The download is an EPUB 3 file. Amazon’s Send to Kindle accepts EPUB files, so you can send the downloaded ebook to a Kindle that way. You can also open the file in Apple Books, Google Play Books, Kobo, and other EPUB readers.</p>
+          </details>
+          <details>
+            <summary>Can I convert several Word documents into one ebook?</summary>
+            <p>Yes. Upload more than one .docx file and each file becomes a chapter, in the order shown in the file list (files you add together are sorted by name, and you can move a chapter up or down). The book title you type in the form is used for the ebook as a whole; each chapter keeps its own title from the document.</p>
+          </details>
+          <details>
+            <summary>Is this Word to EPUB converter free, and is there a size limit?</summary>
+            <p>Yes, it is free to use and does not require an account. The total size of the Word files you upload is capped at 50 MB, and you will see a clear error if you go over it. Conversion shows a progress bar so the page does not look frozen. Everything happens in your browser — your files are never uploaded to a server.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Word (DOCX) to EPUB Converter. Everything happens in your browser — your files are never uploaded to a server. Free to use; no account required. Last updated <time datetime="2026-12-04" data-last-updated>4 December 2026</time>.</p>
+      <p class="footer-links">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="/merge-html-files-into-one-epub/">Sample ebook</a>
+        <a href="#" data-feedback hidden></a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/vendor/jszip.min.js"></script>
+  <script src="/vendor/mammoth.browser.min.js"></script>
+  <script type="module" src="/js/docx-app.js"></script>
+  <script src="/js/offline-note.js" defer></script>
+  <script src="/js/feedback.js" defer></script>
+</body>
+</html>

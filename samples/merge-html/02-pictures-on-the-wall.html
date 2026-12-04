@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pictures on the Wall</title>
+  <meta name="author" content="Demo Author">
+</head>
+<body>
+  <article>
+    <h1>Pictures on the Wall</h1>
+    <p>A chapter can include a local image with an ordinary relative path, such as <code>letter-ornament.png</code> in the same folder as this file. The converter will pack that image into the EPUB when you add the image file along with the HTML. If you upload only the HTML, the relative picture is left out, because the browser has no way to read the rest of your disk.</p>
+    <figure>
+      <img src="letter-ornament.png" alt="Decorative letter E inside a framed ornament, used as the sample’s local image.">
+      <figcaption>The local image packed into this sample ebook. It is referenced from the HTML by filename, not as a data URL and not as a remote address.</figcaption>
+    </figure>
+    <p>Images already embedded as data URLs travel with the HTML itself and do not need a second file. Remote images are not downloaded by this converter. If a picture lives only on a website, save it first, then add that saved file with your HTML.</p>
+  </article>
+</body>
+</html>

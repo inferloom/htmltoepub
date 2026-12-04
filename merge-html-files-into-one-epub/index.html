@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merge Multiple HTML Files into One EPUB — Sample Ebook and Validation</title>
+  <meta name="description" content="Merge multiple HTML files into one EPUB: a worked example with three chapters and an image, the finished ebook, and an EPUBCheck report with 0 errors.">
+  <link rel="canonical" href="https://htmltoepubconverter.com/merge-html-files-into-one-epub/">
+  <meta name="theme-color" content="#215544">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="alternate" type="text/markdown" href="https://htmltoepubconverter.com/llms.txt" title="LLM summary">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML to EPUB Converter">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://htmltoepubconverter.com/merge-html-files-into-one-epub/">
+  <meta property="og:title" content="Merge Multiple HTML Files into One EPUB — Sample Ebook and Validation">
+  <meta property="og:description" content="A public three-chapter example: source HTML files, a local image, the EPUB built in the browser, a table of contents screenshot, and the EPUBCheck result for that exact file.">
+  <meta property="og:image" content="https://htmltoepubconverter.com/merge-html-files-into-one-epub/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Merge HTML Files into One Ebook — a validated three-chapter sample">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Merge Multiple HTML Files into One EPUB — Sample Ebook and Validation">
+  <meta name="twitter:description" content="A public three-chapter example: source HTML files, a local image, the EPUB built in the browser, a table of contents screenshot, and the EPUBCheck result for that exact file.">
+  <meta name="twitter:image" content="https://htmltoepubconverter.com/merge-html-files-into-one-epub/og-image.png">
+  <meta name="twitter:image:alt" content="Merge HTML Files into One Ebook — a validated three-chapter sample">
+  <link rel="preload" href="/fonts/source-sans-3-normal-latin.587435ca.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-normal-latin.48282a41.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HTML to EPUB Converter",
+          "item": "https://htmltoepubconverter.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Merge Multiple HTML Files into One EPUB",
+          "item": "https://htmltoepubconverter.com/merge-html-files-into-one-epub/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Merge Multiple HTML Files into One EPUB",
+      "name": "Merge Multiple HTML Files into One EPUB",
+      "url": "https://htmltoepubconverter.com/merge-html-files-into-one-epub/",
+      "description": "A public three-chapter example showing that several HTML files become one EPUB 3 ebook, with source files, the generated file, a table of contents screenshot, and an EPUBCheck report for that exact file.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "en",
+      "image": "https://htmltoepubconverter.com/merge-html-files-into-one-epub/og-image.png",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "HTML to EPUB Converter",
+        "url": "https://htmltoepubconverter.com/"
+      },
+      "about": {
+        "@type": "WebApplication",
+        "name": "HTML to EPUB Converter",
+        "url": "https://htmltoepubconverter.com/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to merge multiple HTML files into one EPUB",
+      "url": "https://htmltoepubconverter.com/merge-html-files-into-one-epub/#how",
+      "description": "Upload two or more HTML files to the HTML to EPUB converter. Each file becomes a chapter of a single EPUB 3 ebook, with a table of contents built from the headings.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Add your chapter files",
+          "text": "Upload two or more .html files. Each file becomes a chapter, in the order shown in the file list (files you add together are sorted by name, and you can move a chapter up or down). To keep local images, add the image files along with your HTML."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set the book title",
+          "text": "The title field names the whole ebook. Each chapter keeps its own title, taken from its heading or title tag, not from the file name."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Download one EPUB",
+          "text": "Convert in your browser. You get a single EPUB 3 file with a table of contents, not one ebook per file."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="/">HTML to <span>EPUB</span></a>
+      <nav aria-label="Site">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="/merge-html-files-into-one-epub/" aria-current="page">Sample ebook</a>
+        <a href="#how">How it works</a>
+        <a href="#validation">Validation</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="hero-kicker">Worked example · EPUB 3 · EPUBCheck</p>
+        <h1 id="page-title">Merge Multiple HTML Files into One EPUB</h1>
+        <p class="direct-answer">Yes. This converter merges multiple HTML files into a single EPUB 3 ebook. Each file becomes a chapter, in the order shown in the file list, and headings become the table of contents automatically. Below is a real three-chapter example, with the source files, the EPUB produced in the browser, and the EPUBCheck result for that exact file.</p>
+        <p class="cross-tool">To build the same kind of book from your own files, open the <a href="/">HTML to EPUB converter</a>.</p>
+      </section>
+
+      <section class="section" id="sample">
+        <h2>The sample book</h2>
+        <p>The book is titled <cite>Three Notes on Making an Ebook</cite>, by Demo Author. It was built from three HTML files and one local PNG, using the same in-browser converter as the homepage — not a separate server-side tool. The files were added in this order. The image is not a chapter; it is packed into chapter two because that file references it by filename.</p>
+        <table class="sample-map">
+          <thead>
+            <tr>
+              <th scope="col">Input file</th>
+              <th scope="col">Size</th>
+              <th scope="col">Becomes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/samples/merge-html/01-the-blank-page.html"><code>01-the-blank-page.html</code></a></td>
+              <td>1,021 bytes</td>
+              <td>Chapter 1: The Blank Page</td>
+            </tr>
+            <tr>
+              <td><a href="/samples/merge-html/02-pictures-on-the-wall.html"><code>02-pictures-on-the-wall.html</code></a></td>
+              <td>1,189 bytes</td>
+              <td>Chapter 2: Pictures on the Wall</td>
+            </tr>
+            <tr>
+              <td><a href="/samples/merge-html/03-the-table-of-contents.html"><code>03-the-table-of-contents.html</code></a></td>
+              <td>1,353 bytes</td>
+              <td>Chapter 3: The Table of Contents</td>
+            </tr>
+            <tr>
+              <td><a href="/samples/merge-html/letter-ornament.png"><code>letter-ornament.png</code></a></td>
+              <td>8,839 bytes</td>
+              <td>Local image in chapter 2</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>The book title on the form is the name of the ebook. It is not copied onto every chapter. Each chapter title comes from that file’s own heading.</p>
+        <h3>Final table of contents</h3>
+        <p>This is the table of contents stored in the generated EPUB, and the same list Calibre shows when it opens the file:</p>
+        <ol class="toc-tree">
+          <li>The Blank Page</li>
+          <li>Pictures on the Wall</li>
+          <li>The Table of Contents
+            <ol>
+              <li>Chapter titles versus file names</li>
+              <li>Checking the result</li>
+            </ol>
+          </li>
+        </ol>
+        <figure class="proof-figure">
+          <img src="toc.png" alt="Calibre render of the sample ebook’s table of contents, listing The Blank Page, Pictures on the Wall, and The Table of Contents with two nested section headings." width="432" height="273">
+          <figcaption>Table of contents as rendered by Calibre from the generated EPUB (print preview, page 2). The nested headings come from chapter three.</figcaption>
+        </figure>
+        <figure class="proof-figure">
+          <img src="chapter-with-image.png" alt="Calibre render of the chapter Pictures on the Wall, including the local letter-ornament image packed into the ebook." width="612" height="719">
+          <figcaption>Chapter 2 as rendered by Calibre. The ornament is the local PNG that was added along with the HTML files.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="downloads">
+        <h2>Download the source files and the EPUB</h2>
+        <p>You can open the HTML files in a browser, add them to the <a href="/">converter</a> yourself, or download the exact EPUB this page describes.</p>
+        <ul class="download-list">
+          <li>
+            <a href="/samples/merge-html/three-notes-on-making-an-ebook-sources.zip">Source files (zip)</a>
+            <span class="meta">3 HTML files + letter-ornament.png · 10,057 bytes</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/three-notes-on-making-an-ebook.epub">three-notes-on-making-an-ebook.epub</a>
+            <span class="meta">Generated EPUB 3 · 13,803 bytes</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/epubcheck-report.txt">EPUBCheck report (text)</a>
+            <span class="meta">v5.4.0 result for this exact file</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/01-the-blank-page.html">01-the-blank-page.html</a>
+            <span class="meta">Chapter 1 source</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/02-pictures-on-the-wall.html">02-pictures-on-the-wall.html</a>
+            <span class="meta">Chapter 2 source</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/03-the-table-of-contents.html">03-the-table-of-contents.html</a>
+            <span class="meta">Chapter 3 source</span>
+          </li>
+          <li>
+            <a href="/samples/merge-html/letter-ornament.png">letter-ornament.png</a>
+            <span class="meta">Local image used in chapter 2</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="validation">
+        <h2>EPUBCheck result for this file</h2>
+        <p>The report below is for the downloadable EPUB on this page, not for a different sample. The SHA-256 hash identifies that exact file.</p>
+        <div class="validation">
+          <dl>
+            <dt>Validator</dt>
+            <dd>EPUBCheck v5.4.0</dd>
+            <dt>File</dt>
+            <dd><code>three-notes-on-making-an-ebook.epub</code></dd>
+            <dt>Run</dt>
+            <dd>3 December 2026, 05:02 UTC</dd>
+            <dt>EPUB version checked</dt>
+            <dd>EPUB 3.4 rules</dd>
+            <dt>Result</dt>
+            <dd class="pass">No errors or warnings detected. Messages: 0 fatals / 0 errors / 0 warnings / 0 infos.</dd>
+            <dt>Size</dt>
+            <dd>13,803 bytes</dd>
+            <dt>SHA-256</dt>
+            <dd class="hash">af714fa2768c9232e9684d0b02d8da61e8340831bfae4590f5cbc9986a30a9ca</dd>
+          </dl>
+        </div>
+        <p class="hint">You can re-run EPUBCheck on the downloaded file and compare the hash. If the hash matches, you are validating the same bytes described here.</p>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How to merge multiple HTML files into one EPUB</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Add your chapter files</h3>
+            <p>Upload two or more .html files. Each file becomes a chapter, in the order shown in the file list (files you add together are sorted by name, and you can move a chapter up or down). To keep local images, add the image files along with your HTML.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Set the book title</h3>
+            <p>The title field names the whole ebook. Each chapter keeps its own title, taken from its heading or title tag, not from the file name.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Download one EPUB</h3>
+            <p>Convert in your browser. You get a single EPUB 3 file with a table of contents, not one ebook per file.</p>
+          </li>
+        </ol>
+        <div class="cta-panel">
+          <p>Ready to merge your own chapters? The conversion runs in your browser — your files are never uploaded to a server.</p>
+          <a class="btn" href="/">Open the HTML to EPUB converter</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>HTML to EPUB Converter. Everything happens in your browser — your files are never uploaded to a server. Free to use; no account required. Last updated <time datetime="2026-12-04" data-last-updated>4 December 2026</time>.</p>
+      <p class="footer-links">
+        <a href="/">HTML to EPUB</a>
+        <a href="/docx-to-epub/">Word to EPUB</a>
+        <a href="/txt-to-epub/">TXT to EPUB</a>
+        <a href="/merge-html-files-into-one-epub/">Sample ebook</a>
+        <a href="#" data-feedback hidden></a>
+      </p>
+    </footer>
+  </div>
+  <script src="/js/feedback.js" defer></script>
+</body>
+</html>

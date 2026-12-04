@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers. Copied into dist-site/ by scripts/build-dist.mjs.
+#
+# The production site is also reachable at htmltoepubconverter.pages.dev.
+# Keep that copy out of search results so only https://htmltoepubconverter.com/
+# is indexed. Preview deployments get noindex from Cloudflare automatically.
+# Never put X-Robots-Tag under any other rule: the build refuses it.
+https://htmltoepubconverter.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Font file names carry a content hash, so they can be cached for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
