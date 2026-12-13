@@ -358,6 +358,17 @@ for (const page of ["index.html", "404.html", "docx-to-epub/index.html", "merge-
   else fail(`${page} should link to /txt-to-epub/`);
 }
 
+// Every page links to the public repository from its footer, so visitors can
+// check the privacy claims against the code.
+const REPO_URL = "https://github.com/inferloom/htmltoepub";
+for (const page of ["index.html", "404.html", "docx-to-epub/index.html", "merge-html-files-into-one-epub/index.html", "index.url-proxy.html", ...Object.keys(TXT_PAGES)]) {
+  const pageDoc = new JSDOM(await readFile(path.join(root, page), "utf8")).window.document;
+  if (pageDoc.querySelectorAll(`.site-footer a[href="${REPO_URL}"]`).length === 1) ok(`${page}: footer links to the source code`);
+  else fail(`${page}: footer needs exactly one link to ${REPO_URL}`);
+}
+if (llms.includes(REPO_URL)) ok("llms.txt links to the source code");
+else fail(`llms.txt should link to ${REPO_URL}`);
+
 // The feedback address is assembled by js/feedback.js and must not appear in
 // page source, structured data or llms.txt (address harvesters read those).
 for (const file of ["index.html", "404.html", "docx-to-epub/index.html", "merge-html-files-into-one-epub/index.html", "index.url-proxy.html", ...Object.keys(TXT_PAGES), "llms.txt"]) {

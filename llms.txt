@@ -20,6 +20,7 @@ To keep local images, add the image files along with your HTML. Images are match
 - On every converter page (HTML, Word, and TXT), conversion needs no network once the page has loaded: it still works with Wi-Fi or mobile data turned off. Only the “Load a sample” button downloads a file.
 - The converter sets no cookies and writes nothing to browser storage (no localStorage, IndexedDB, Cache Storage, or service worker). Files are kept only in the tab’s memory and are cleared when the tab is closed.
 - Page visits are counted with Cloudflare Web Analytics, which sets no cookies and never sees the files or pasted HTML.
+- The site's code is open source under the GNU AGPL v3 at https://github.com/inferloom/htmltoepub, so these claims can be checked.
 - This version does not fetch pages from a URL. To convert a web page, save it as HTML and upload the file (and any saved images).
 - Total input is capped at 50 MB. Over-limit files are rejected with a clear error.
 - Output is EPUB 3 (not EPUB 2): XHTML chapters, a navigation document, and an uncompressed mimetype entry.
