@@ -27,5 +27,8 @@
     "type": "git",
     "url": "https://github.com/inferloom/htmltoepub.git"
   },
-  "homepage": "https://htmltoepubconverter.com/"
+  "homepage": "https://htmltoepubconverter.com/",
+  "bugs": {
+    "url": "https://github.com/inferloom/htmltoepub/issues"
+  }
 }

@@ -33,6 +33,8 @@ It also fails if a converter page loses its offline and “nothing is stored” 
 
 The live site is this repository, built by `scripts/build-dist.mjs` without changes. To compare, build it from a git clone (`npm run build`; page dates come from the git history, so a ZIP download builds with today's date) and diff `dist-site/` with the files the site serves.
 
+To report a security or privacy problem, see [SECURITY.md](SECURITY.md).
+
 ## Run it locally
 
 ```bash
@@ -58,6 +60,8 @@ npm test
   - a 1,205-chapter book, a long book with no headings, and a 20 MB novel.
 - `tests/seo-check.mjs` checks page metadata, structured data, `sitemap.xml`, `llms.txt`, and the privacy guards above.
 - `tests/large-file-test.mjs` (`npm run test:large`) converts ~10 MB and ~40 MB inputs in headless Chrome, and checks the 50 MB cap and the proxy limits. It needs `python3 server.py --allow-private` running on port 8877, and Java for EPUBCheck.
+
+GitHub Actions runs `npm test` on every push to `main` and on every pull request (`.github/workflows/test.yml`).
 
 ## Features
 
